@@ -1,0 +1,347 @@
+/* ============================================
+   WeJump Learning Hub - Custom Stylesheet
+   ============================================ */
+
+/* Hero Section */
+.learning-hero {
+    height: 50vh;
+    background: linear-gradient(135deg, #2da53f 0%, #1a1a2e 100%);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.learning-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity: 0.3;
+}
+
+.learning-hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    z-index: 1;
+}
+
+.learning-hero p {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    opacity: 0.95;
+    z-index: 1;
+}
+
+/* Quiz Section */
+.quiz-section {
+    padding: 60px 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.quiz-section h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #1a1a2e;
+    font-size: 2rem;
+}
+
+/* Progress Indicator */
+.quiz-progress {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+
+
+/* Quiz Cards */
+.quiz-box {
+    background: white;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-left: 4px solid #2da53f;
+}
+
+.quiz-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.quiz-box h4 {
+    margin-bottom: 15px;
+    color: #1a1a2e;
+    font-size: 1.1rem;
+}
+
+/* Custom Radio Buttons */
+.quiz-option {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    margin: 8px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+    background: #f8f9fa;
+}
+
+.quiz-option:hover {
+    background: #e9ecef;
+    border-color: #2da53f;
+}
+
+.quiz-option input[type="radio"] {
+    margin-right: 12px;
+    width: 18px;
+    height: 18px;
+    accent-color: #2da53f;
+    cursor: pointer;
+}
+
+.quiz-option label {
+    cursor: pointer;
+    flex: 1;
+    margin: 0;
+    font-size: 1rem;
+}
+
+/* Feedback States */
+.quiz-box.correct {
+    border-left-color: #4caf50;
+    background: #f1f8f4;
+}
+
+.quiz-box.incorrect {
+    border-left-color: #f44336;
+    background: #fef2f2;
+}
+
+.quiz-box.correct .quiz-option.correct-answer {
+    background: #d4edda;
+    border-color: #4caf50;
+    color: #155724;
+}
+
+.quiz-box.incorrect .quiz-option.correct-answer {
+    background: #d4edda;
+    border-color: #4caf50;
+    color: #155724;
+}
+
+.quiz-box.incorrect .quiz-option.wrong-answer {
+    background: #f8d7da;
+    border-color: #f44336;
+    color: #721c24;
+}
+
+/* Quiz Buttons */
+.quiz-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.submit-btn, .retake-btn {
+    padding: 14px 32px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.submit-btn {
+    background: #2da53f;
+    color: white;
+}
+
+.submit-btn:hover {
+    background: #238a32;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(45, 165, 63, 0.3);
+}
+
+.retake-btn {
+    background: #1a1a2e;
+    color: white;
+}
+
+.retake-btn:hover {
+    background: #ff6b6b;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+}
+
+/* Result Message */
+#result {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 1.5rem;
+    padding: 20px;
+    border-radius: 12px;
+    display: none;
+}
+
+#result.show {
+    display: block;
+    animation: fadeInUp 0.5s ease;
+}
+
+#result.success {
+    background: #d4edda;
+    color: #128e2f;
+}
+
+#result.warning {
+    background: #fff3cd;
+    color: #856404;
+}
+
+#result.error {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* Dashboard Section */
+#dashboard {
+    background: #f4f6f9;
+    padding: 60px 20px;
+}
+
+#dashboard .title {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #1a1a2e;
+    font-size: 2rem;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.dash-card {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+    transition: transform 0.2s;
+    border-top: 4px solid #2da53f;
+}
+
+.dash-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.dash-card h3 {
+    color: #666;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.dash-card p {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #1a1a2e;
+    margin: 10px 0;
+}
+
+.dash-icon {
+    width: 100%;
+    max-width: 160px;
+    height: 70px;
+    object-fit: cover;
+    object-position: center;
+    margin: 0 auto 10px auto;
+    display: block;
+}
+
+
+
+/* Progress Bar */
+.progress {
+    background: #e0e0e0;
+    height: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #2da53f;
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#progressText {
+    margin-top: 8px;
+    font-weight: bold;
+    color: #666;
+    font-size: 1.1rem;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .quiz-section {
+        padding: 40px 15px;
+    }
+    
+    .quiz-box {
+        padding: 18px;
+    }
+    
+    .quiz-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .submit-btn, .retake-btn {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
